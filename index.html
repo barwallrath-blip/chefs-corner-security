@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chef's Corner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Chef's Corner</h1>
+    <p>Premium family recipes.</p>
+
+    <!-- Security Review Findings -->
+    <div class="card">
+        <h2>Security Review Findings</h2>
+        <p><strong>Vulnerability:</strong> Exposed Server Seed</p>
+        <p><strong>Severity:</strong> <span class="severity">High</span></p>
+        <p>
+            The application exposes sensitive data in client-side JavaScript,
+            allowing attackers to reproduce protected recipe IDs.
+        </p>
+    </div>
+
+    <!-- Vulnerability Report #1 -->
+    <div class="card">
+        <h2>Vulnerability Report #1</h2>
+
+        <p><strong>Title:</strong> Broken Access Control – Client-Side Role Validation</p>
+        <p><strong>Severity:</strong> <span class="severity">High</span></p>
+
+        <p><strong>Description:</strong><br>
+        The application performs role-based access control using client-side JavaScript.
+        The admin privilege is determined by a variable stored in the browser.
+        Because this logic executes on the client side, it can be modified by an attacker.
+        </p>
+
+        <p><strong>Impact:</strong><br>
+        An attacker can escalate privileges by modifying the JavaScript variable
+        responsible for admin validation.
+        </p>
+
+        <p><strong>Recommendation:</strong><br>
+        Access control logic must be enforced on the server side.
+        </p>
+    </div>
+
+    <!-- Vulnerability Report #2 -->
+    <div class="card">
+        <h2>Vulnerability Report #2</h2>
+
+        <p><strong>Title:</strong> Sensitive Information Exposure – Hardcoded Secret</p>
+        <p><strong>Severity:</strong> <span class="severity">Medium</span></p>
+
+        <p><strong>Description:</strong><br>
+        The application exposes an internal server seed directly inside client-side JavaScript.
+        </p>
+
+        <p><strong>Recommendation:</strong><br>
+        Secrets must never be stored in client-side code.
+        </p>
+    </div>
+
+    <!-- Demo Section -->
+    <div class="card">
+        <h2>Secret Sauce</h2>
+        <p>This recipe is protected.</p>
+        <button onclick="calculateID()">Try to Access</button>
+    </div>
+
+    <!-- Result -->
+    <div id="result" class="card hidden">
+        <h3>Generated Recipe ID:</h3>
+        <p id="recipeID"></p>
+
+        <h3>Secret Recipe:</h3>
+        <p id="recipeContent"></p>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

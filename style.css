@@ -1,0 +1,70 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #6a5acd, #836fff);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 60%;
+    margin: 80px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.card {
+    background: #f4f4f4;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #6a5acd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #5a4ccf;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Styling for generated ID */
+#recipeID {
+    font-weight: bold;
+    color: #5a4ccf;
+    margin-top: 5px;
+}
+
+/* Styling for recipe content */
+#recipeContent {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Highlight strong labels */
+.card strong {
+    color: #5a4ccf;
+}
+
+/* Severity label */
+.severity {
+    color: red;
+    font-weight: bold;
+}
+code {
+    background: #eee;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+}
